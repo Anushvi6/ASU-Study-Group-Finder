@@ -1,0 +1,83 @@
+:root {
+  --maroon: #8c1d40;
+  color: #242424;
+  background: white;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.container {
+  width: min(36rem, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.site-header {
+  padding-block: 1rem;
+  color: white;
+  background: var(--maroon);
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+main {
+  padding-block: 2rem;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+form {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 26rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+input:not([type="hidden"]) {
+  width: 100%;
+  margin-bottom: 0.5rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #777;
+  border-radius: 0.3rem;
+  font: inherit;
+}
+
+button {
+  justify-self: start;
+  padding: 0.65rem 1.25rem;
+  border: 0;
+  border-radius: 0.3rem;
+  color: white;
+  background: var(--maroon);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--maroon);
+  outline-offset: 3px;
+}
+
+.error {
+  margin-top: 0;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--maroon);
+  color: var(--maroon);
+  background: #f9eff2;
+}
