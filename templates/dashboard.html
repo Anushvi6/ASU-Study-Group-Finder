@@ -4,8 +4,30 @@
   {% if student_name %}
     <h2>Welcome, {{ student_name }}</h2>
   {% endif %}
-  <form method="post" action="{{ url_for('logout') }}">
+  <form class="compact-form" method="post" action="{{ url_for('logout') }}">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <button type="submit">Logout</button>
   </form>
+
+  <section aria-labelledby="joined-heading">
+    <h2 id="joined-heading">My joined sessions</h2>
+    <div class="session-list">
+      {% for study_session in sessions if study_session[11] %}
+        {% include "_session_card.html" %}
+      {% else %}
+        <p>You have not joined any study sessions.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section aria-labelledby="all-heading">
+    <h2 id="all-heading">All study sessions</h2>
+    <div class="session-list">
+      {% for study_session in sessions %}
+        {% include "_session_card.html" %}
+      {% else %}
+        <p>No study sessions are available.</p>
+      {% endfor %}
+    </div>
+  </section>
 {% endblock %}

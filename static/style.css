@@ -15,7 +15,7 @@ body {
 }
 
 .container {
-  width: min(36rem, calc(100% - 2rem));
+  width: min(64rem, calc(100% - 2rem));
   margin-inline: auto;
 }
 
@@ -35,7 +35,7 @@ main {
 }
 
 h2 {
-  margin-top: 0;
+  margin-top: 2rem;
 }
 
 form {
@@ -69,6 +69,37 @@ button {
   cursor: pointer;
 }
 
+.compact-form {
+  display: inline-grid;
+}
+
+.session-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+}
+
+.session-card {
+  padding: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 0.4rem;
+}
+
+.session-card h3,
+.session-card p {
+  margin-top: 0;
+}
+
+.session-status {
+  font-weight: 600;
+}
+
+button.secondary {
+  border: 1px solid var(--maroon);
+  color: var(--maroon);
+  background: white;
+}
+
 :focus-visible {
   outline: 2px solid var(--maroon);
   outline-offset: 3px;
@@ -80,4 +111,12 @@ button {
   border-left: 4px solid var(--maroon);
   color: var(--maroon);
   background: #f9eff2;
+}
+
+.success {
+  margin-top: 0;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #287233;
+  color: #1d5425;
+  background: #edf7ee;
 }
