@@ -48,7 +48,8 @@ label {
   font-weight: 600;
 }
 
-input:not([type="hidden"]) {
+input:not([type="hidden"]),
+select {
   width: 100%;
   margin-bottom: 0.5rem;
   padding: 0.65rem 0.75rem;
@@ -71,6 +72,15 @@ button {
 
 .compact-form {
   display: inline-grid;
+}
+
+.course-filter {
+  margin-bottom: 1rem;
+}
+
+.course-filter a {
+  margin-inline-start: 0.75rem;
+  color: var(--maroon);
 }
 
 .session-list {
