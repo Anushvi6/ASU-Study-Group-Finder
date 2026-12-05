@@ -146,12 +146,11 @@ def join_session(session_id):
     try:
         with connect_db(read_only=False) as connection:
             study_session = connection.execute(
-                f"""
+                """
                 SELECT
-                    ss.organizer_id,
                     ss.max_participants,
                     ss.status,
-                    ss.start_time <= {ARIZONA_NOW_SQL} AS has_started,
+                    ss.start_time,
                     EXISTS (
                         SELECT 1 FROM public.enrollments AS e
                         WHERE e.student_id = %s AND e.course_id = ss.course_id
@@ -170,7 +169,12 @@ def join_session(session_id):
             if study_session is None:
                 abort(404, description="Study session not found.")
 
-            _organizer_id, capacity, status, has_started, is_enrolled, has_joined = study_session
+            capacity, status, start_time, is_enrolled, has_joined = study_session
+            # Check the wall clock after FOR UPDATE has finished waiting.
+            (has_started,) = connection.execute(
+                "SELECT %s <= (clock_timestamp() AT TIME ZONE 'America/Phoenix')",
+                (start_time,),
+            ).fetchone()
             if has_joined:
                 flash("You have already joined this session.", "error")
             elif not is_enrolled:
