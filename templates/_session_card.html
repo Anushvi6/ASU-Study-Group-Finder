@@ -1,0 +1,33 @@
+<article class="session-card">
+  <h3>{{ study_session[1] }}: {{ study_session[2] }}</h3>
+  <p>
+    {{ study_session[6].strftime('%b %d, %Y at %I:%M %p') }}–{{ study_session[7].strftime('%I:%M %p') }}<br>
+    {{ study_session[4] }}{% if study_session[5] %}, {{ study_session[5] }}{% endif %}<br>
+    Organized by {{ study_session[3] }}
+  </p>
+  <p>{{ study_session[9] }} / {{ study_session[8] }} participants</p>
+
+  {% if study_session[10] == 'cancelled' %}
+    <p class="session-status">Cancelled</p>
+  {% elif study_session[11] %}
+    {% if study_session[12] %}
+      <p class="session-status">You organize this session</p>
+    {% else %}
+      <form class="compact-form" method="post" action="{{ url_for('leave_session', session_id=study_session[0]) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="secondary" type="submit">Leave session</button>
+      </form>
+    {% endif %}
+  {% elif not study_session[13] %}
+    <p class="session-status">Enrollment in {{ study_session[1] }} required</p>
+  {% elif study_session[14] %}
+    <p class="session-status">Already started</p>
+  {% elif study_session[9] >= study_session[8] %}
+    <p class="session-status">Full</p>
+  {% else %}
+    <form class="compact-form" method="post" action="{{ url_for('join_session', session_id=study_session[0]) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit">Join session</button>
+    </form>
+  {% endif %}
+</article>
